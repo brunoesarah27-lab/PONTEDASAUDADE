@@ -15,3 +15,7 @@ npm run build    # verifica os tipos e gera dist/
 - `src/dados`: lojas (`lojas.ts`) e posições no mapa (`mapa.ts`)
 
 O cadastro ainda é um rascunho: nada é enviado ou guardado. Endereços e horários precisam ser confirmados com cada loja.
+
+## Publicação
+
+Cada envio para `main` publica o site no GitHub Pages (`.github/workflows/publicar.yml`). Na primeira vez, escolha **GitHub Actions** em Settings › Pages › Source.
