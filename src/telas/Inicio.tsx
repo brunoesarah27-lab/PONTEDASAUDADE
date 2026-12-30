@@ -1,4 +1,5 @@
 import { IlustracaoPonte } from '../componentes/IlustracaoPonte';
+import { cadastroAberto } from '../configuracao';
 import { contarLojas, type Categoria } from '../dados/lojas';
 import { linkDaTela } from '../navegacao';
 
@@ -26,9 +27,11 @@ export function Inicio({ temConta, onVerMapa, onVerCategoria }: Props) {
             <br />
             Ponte
           </h1>
-          <a className="inicio-conta" href={linkDaTela('cadastro')}>
-            {temConta ? 'Conta' : 'Entrar'}
-          </a>
+          {cadastroAberto && (
+            <a className="inicio-conta" href={linkDaTela('cadastro')}>
+              {temConta ? 'Conta' : 'Entrar'}
+            </a>
+          )}
         </div>
         <p>As lojas da Ponte da Saudade, em Nova Friburgo</p>
       </header>
@@ -69,7 +72,10 @@ export function Inicio({ temConta, onVerMapa, onVerCategoria }: Props) {
 
         <a className="cartao-promocao" href={linkDaTela('ofertas')}>
           <span className="titulo-secao">Mês da Promoção</span>
-          <span>As lojas combinam um mês inteiro de ofertas. Cadastre-se e receba o aviso.</span>
+          <span>
+            As lojas combinam um mês inteiro de ofertas.
+            {cadastroAberto && ' Cadastre-se e receba o aviso.'}
+          </span>
         </a>
       </div>
     </>

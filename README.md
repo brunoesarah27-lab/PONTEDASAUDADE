@@ -14,7 +14,7 @@ npm run build    # verifica os tipos e gera dist/
 - `src/componentes`: partes compartilhadas e ilustrações
 - `src/dados`: lojas (`lojas.ts`) e posições no mapa (`mapa.ts`)
 
-O cadastro ainda é um rascunho: nada é enviado ou guardado. Endereços e horários precisam ser confirmados com cada loja.
+O cadastro ainda é um rascunho (nada é enviado ou guardado) e está escondido. Para mostrá-lo, mude `cadastroAberto` em `src/configuracao.ts`. Endereços e horários precisam ser confirmados com cada loja.
 
 ## Publicação
 

@@ -1,3 +1,4 @@
+import { cadastroAberto } from '../configuracao';
 import { linkDaTela } from '../navegacao';
 
 const meses = [
@@ -12,8 +13,11 @@ export function Ofertas({ temConta }: { temConta: boolean }) {
     <>
       <header className="ofertas-topo">
         <h1>Mês da Promoção</h1>
-        <p>As lojas da Ponte da Saudade escolhem juntas o mês e as ofertas. Quem tem cadastro recebe antes.</p>
-        {temConta ? (
+        <p>
+          As lojas da Ponte da Saudade escolhem juntas o mês e as ofertas.
+          {cadastroAberto && ' Quem tem cadastro recebe antes.'}
+        </p>
+        {cadastroAberto && (temConta ? (
           <p className="ofertas-ativo">
             Cadastro ativo. O aviso chega assim que as lojas fecharem o próximo mês.
           </p>
@@ -21,7 +25,7 @@ export function Ofertas({ temConta }: { temConta: boolean }) {
           <a className="ofertas-cadastro" href={linkDaTela('cadastro')}>
             Quero receber as promoções
           </a>
-        )}
+        ))}
       </header>
       <div className="ofertas-corpo">
         <section>

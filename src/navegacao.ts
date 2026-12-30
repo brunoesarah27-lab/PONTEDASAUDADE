@@ -1,11 +1,13 @@
 import { useSyncExternalStore } from 'react';
+import { cadastroAberto } from './configuracao';
 
 export const telas = ['inicio', 'mapa', 'lojas', 'roteiro', 'ofertas', 'cadastro'] as const;
 export type Tela = (typeof telas)[number];
 
 const telaAtual = (): Tela => {
   const nome = window.location.hash.replace(/^#\/?/, '');
-  return telas.find((t) => t === nome) ?? 'inicio';
+  const tela = telas.find((t) => t === nome) ?? 'inicio';
+  return tela === 'cadastro' && !cadastroAberto ? 'inicio' : tela;
 };
 
 const assinar = (avisar: () => void) => {
