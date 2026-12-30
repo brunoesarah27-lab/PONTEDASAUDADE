@@ -18,4 +18,4 @@ O cadastro ainda é um rascunho: nada é enviado ou guardado. Endereços e horá
 
 ## Publicação
 
-Cada envio para `main` publica o site no GitHub Pages (`.github/workflows/publicar.yml`). Na primeira vez, escolha **GitHub Actions** em Settings › Pages › Source.
+O site é publicado no Netlify. Com o repositório conectado lá, cada envio para `main` publica uma nova versão; as configurações ficam em `netlify.toml`.
