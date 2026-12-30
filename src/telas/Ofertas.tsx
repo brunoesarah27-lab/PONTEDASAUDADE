@@ -1,4 +1,4 @@
-import { cadastroAberto } from '../configuracao';
+import { cadastroAberto, mostrarCupom } from '../configuracao';
 import { linkDaTela } from '../navegacao';
 
 const meses = [
@@ -41,11 +41,13 @@ export function Ofertas({ temConta }: { temConta: boolean }) {
             </div>
           ))}
         </section>
-        <div className="cupom">
-          <strong>Modelo de cupom</strong>
-          <span className="cupom-desconto">[desconto da loja]</span>
-          <span className="apoio">[nome da loja], válido de [início] a [fim]. Mostre no caixa.</span>
-        </div>
+        {mostrarCupom && (
+          <div className="cupom">
+            <strong>Modelo de cupom</strong>
+            <span className="cupom-desconto">[desconto da loja]</span>
+            <span className="apoio">[nome da loja], válido de [início] a [fim]. Mostre no caixa.</span>
+          </div>
+        )}
       </div>
     </>
   );
